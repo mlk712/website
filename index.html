@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tahu Baso Buna</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+      background:#fffaf5;
+      color:#222;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+    header{
+      position:fixed;
+      width:100%;
+      top:0;
+      left:0;
+      z-index:1000;
+      backdrop-filter:blur(10px);
+      background:rgba(0,0,0,0.5);
+    }
+
+    .navbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 8%;
+    }
+
+    .logo{
+      color:white;
+      font-size:28px;
+      font-weight:700;
+      letter-spacing:1px;
+    }
+
+    .nav-links{
+      display:flex;
+      list-style:none;
+      gap:30px;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:white;
+      font-weight:500;
+      transition:0.3s;
+      position:relative;
+    }
+
+    .nav-links a::after{
+      content:'';
+      position:absolute;
+      width:0%;
+      height:2px;
+      background:#ffb347;
+      left:0;
+      bottom:-5px;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover::after{
+      width:100%;
+    }
+
+    .nav-links a:hover{
+      color:#ffb347;
+    }
+
+    /* HERO */
+    .hero{
+      height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.6)),
+      url('https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+    }
+
+    .hero-content{
+      color:white;
+      max-width:800px;
+      animation:fadeUp 1s ease;
+    }
+
+    .hero-content h1{
+      font-size:70px;
+      font-weight:800;
+      margin-bottom:20px;
+    }
+
+    .hero-content p{
+      font-size:20px;
+      margin-bottom:35px;
+      line-height:1.7;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:15px 35px;
+      background:#ffb347;
+      color:#222;
+      text-decoration:none;
+      border-radius:50px;
+      font-weight:600;
+      transition:0.4s;
+      box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+      background:#ff9f1a;
+    }
+
+    /* SECTION */
+    section{
+      padding:100px 8%;
+    }
+
+    section h2{
+      text-align:center;
+      font-size:42px;
+      margin-bottom:60px;
+      color:#222;
+      position:relative;
+    }
+
+    section h2::after{
+      content:'';
+      width:80px;
+      height:4px;
+      background:#ffb347;
+      position:absolute;
+      bottom:-15px;
+      left:50%;
+      transform:translateX(-50%);
+      border-radius:20px;
+    }
+
+    /* MENU */
+    .menu-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));
+      gap:35px;
+    }
+
+    .menu-box{
+      background:white;
+      padding:35px;
+      border-radius:25px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+      transition:0.4s;
+    }
+
+    .menu-box:hover{
+      transform:translateY(-10px);
+    }
+
+    .menu-box h3{
+      font-size:28px;
+      margin-bottom:30px;
+      color:#ff9f1a;
+    }
+
+    .menu-item{
+      display:flex;
+      justify-content:space-between;
+      margin-bottom:20px;
+      padding-bottom:12px;
+      border-bottom:1px dashed #ccc;
+      font-size:16px;
+    }
+
+    /* ABOUT */
+    .about-section{
+      background:#fff2df;
+    }
+
+    .about-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:50px;
+      align-items:center;
+    }
+
+    .about-image img{
+      width:100%;
+      border-radius:30px;
+      box-shadow:0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    .about-text h2{
+      text-align:left;
+    }
+
+    .about-text h2::after{
+      left:0;
+      transform:none;
+    }
+
+    .about-text p{
+      margin-bottom:20px;
+      line-height:1.9;
+      color:#555;
+    }
+
+    /* GALLERY */
+    .gallery-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .gallery-box{
+      height:280px;
+      border-radius:25px;
+      overflow:hidden;
+      position:relative;
+      cursor:pointer;
+    }
+
+    .gallery-box img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:0.5s;
+    }
+
+    .gallery-box:hover img{
+      transform:scale(1.1);
+    }
+
+    /* TESTIMONI */
+    .testimonial-section{
+      background:#222;
+      color:white;
+    }
+
+    .testimonial-section h2{
+      color:white;
+    }
+
+    .testimonial-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .testimonial-card{
+      background:rgba(255,255,255,0.08);
+      padding:30px;
+      border-radius:20px;
+      backdrop-filter:blur(5px);
+    }
+
+    .testimonial-card p{
+      line-height:1.8;
+      margin-bottom:20px;
+    }
+
+    .testimonial-card h4{
+      color:#ffb347;
+    }
+
+    /* CONTACT */
+    .contact-section{
+      text-align:center;
+    }
+
+    .contact-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+      margin-top:50px;
+    }
+
+    .contact-box{
+      background:white;
+      padding:35px;
+      border-radius:25px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+      transition:0.3s;
+    }
+
+    .contact-box:hover{
+      transform:translateY(-10px);
+    }
+
+    .contact-box h3{
+      margin-bottom:15px;
+      color:#ff9f1a;
+    }
+
+    /* FOOTER */
+    footer{
+      background:#111;
+      color:white;
+      text-align:center;
+      padding:30px;
+    }
+
+    /* ANIMATION */
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+
+      .navbar{
+        flex-direction:column;
+        gap:20px;
+      }
+
+      .nav-links{
+        gap:15px;
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero-content h1{
+        font-size:45px;
+      }
+
+      .hero-content p{
+        font-size:16px;
+      }
+
+      section h2{
+        font-size:34px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">Tahu Baso Buna</div>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#testimonial">Review</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Tahu Baso Buna</h1>
+
+      <p>
+        Nikmati sensasi tahu baso premium dengan rasa autentik,
+        tempat nyaman, dan pengalaman kuliner modern.
+      </p>
+
+      <a href="#menu" class="btn">Lihat Menu</a>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu-section" id="menu">
+
+    <h2>Our Menu</h2>
+
+    <div class="menu-container">
+
+      <div class="menu-box">
+        <h3>Best Food</h3>
+
+        <div class="menu-item">
+          <span>Tahu Baso Original</span>
+          <span>15K</span>
+        </div>
+
+        <div class="menu-item">
+          <span>Tahu Baso Mercon</span>
+          <span>18K</span>
+        </div>
+
+        <div class="menu-item">
+          <span>Tahu Baso Keju</span>
+          <span>20K</span>
+        </div>
+
+        <div class="menu-item">
+          <span>Tahu Baso Mozzarella</span>
+          <span>25K</span>
+        </div>
+
+        <div class="menu-item">
+          <span>Paket Family</span>
+          <span>50K</span>
+        </div>
+      </div>
+
+      <div class="menu-box">
+        <h3>Fresh Drink</h3>
+
+        <div class="menu-item">
+          <span>Thai Tea</span>
+          <span>12K</span>
+        </div>
+
+        <div class="menu-item">
+          <span>Matcha Latte</span>
+          <span>18K</span>
+        </div>
+
+        <div class="menu-item">
+          <span>Chocolate Ice</span>
+          <span>15K</span>
+        </div>
+
+        <div class="menu-item">
+          <span>Lemon Tea</span>
+          <span>10K</span>
+        </div>
+
+        <div class="menu-item">
+          <span>Mineral Water</span>
+          <span>5K</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+
+    <div class="about-container">
+
+      <div class="about-image">
+        <img src="images (3).jfif">
+      </div>
+
+      <div class="about-text">
+        <h2>About Us</h2>
+
+        <p>
+          Tahu Baso Buna hadir sebagai tempat kuliner modern
+          yang mengutamakan kualitas rasa, kebersihan,
+          dan kenyamanan pelanggan.
+        </p>
+
+        <p>
+          Dengan resep pilihan dan bahan premium,
+          kami menghadirkan tahu baso dengan rasa autentik
+          yang cocok dinikmati bersama keluarga maupun teman.
+        </p>
+
+        <a href="#contact" class="btn">Contact Us</a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-section" id="gallery">
+
+    <h2>Gallery</h2>
+
+    <div class="gallery-container">
+
+      <div class="gallery-box">
+        <img src="images (2).tahu.jfif">
+      </div>
+
+      <div class="gallery-box">
+        <img src="images (1).tahu.jfif">
+      </div>
+
+      <div class="gallery-box">
+        <img src="images(5).jfif">
+      </div>
+
+      <div class="gallery-box">
+        <img src="images(6).jfif">
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="testimonial-section" id="testimonial">
+
+    <h2>Customer Review</h2>
+
+    <div class="testimonial-container">
+
+      <div class="testimonial-card">
+        <p>
+          "Tahu basonya beda dari yang lain!”
+        </p>
+
+        <h4>— Malik</h4>
+      </div>
+
+      <div class="testimonial-card">
+        <p>
+          “Harga affordable tapi rasa premium, recommended banget.”
+        </p>
+
+        <h4>— Salsa</h4>
+      </div>
+
+      <div class="testimonial-card">
+        <p>
+          “Menunya cukup lengkap.”
+        </p>
+
+        <h4>— Budi</h4>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+
+    <h2>Contact Us</h2>
+
+    <div class="contact-container">
+
+      <div class="contact-box">
+        <h3>Instagram</h3>
+        <p>@tahubasobuna_</p>
+      </div>
+
+      <div class="contact-box">
+        <h3>Whatsapp</h3>
+        <p>0897-8273-888</p>
+      </div>
+
+      <div class="contact-box">
+        <h3>Email</h3>
+        <p>tahubasobuna@gmail.com</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Tahu Baso Buna. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Navbar Shadow Scroll
+    window.addEventListener("scroll", function(){
+      const header = document.querySelector("header");
+
+      if(window.scrollY > 50){
+        header.style.background = "#111";
+      } else{
+        header.style.background = "rgba(0,0,0,0.5)";
+      }
+    });
+  </script>
+
+</body>
+</html>
